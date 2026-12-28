@@ -1,36 +1,34 @@
 # Online News Popularity Prediction
 
-An ML regression project predicting the number of social media shares for online articles using content and metadata features. It compares a linear baseline with regularized and nonlinear models.
+The aim of this project was to predict how many shares an online news article would receive, based on its content and metadata.
 
-## Method
+I worked with the UCI Online News Popularity dataset, which had 39,644 rows in my notebook. The target was highly skewed, so I used a log transformation to make it easier for the models to learn. After dropping the URL and shares columns, I had 59 input features.
 
-- Load and explore the dataset (39,644 rows and 61 original columns in the notebook).
-- Drop `url` and `shares` from the features, leaving 59 input columns.
-- Transform the target with `log1p` (original skewness 33.96; transformed skewness 1.03).
-- Split into 80% training and 20% testing, using random seed 14.
-- Train Linear Regression, Ridge Regression and Random Forest.
-- Evaluate on held-out data using RMSE and R² in log space; visualize back-transformed predictions and feature importance.
+## What I did
 
-## Original notebook results
+- Explored the data and applied `log1p` to the target.
+- Split the data into 80% training and 20% testing.
+- Trained Linear Regression, Ridge Regression and Random Forest models.
+- Compared RMSE and R², then looked at feature importance and actual vs. predicted shares.
+
+## Results
 
 | Model | RMSE (log scale) | R² |
 | --- | ---: | ---: |
 | Linear Regression | 0.8720 | 0.1262 |
 | Random Forest | 0.8499 | 0.1699 |
-| Ridge Regression | Pending rerun | Pending rerun |
+| Ridge Regression | Rerun needed | Rerun needed |
 
-Random Forest performed better than the linear baseline in the original held-out evaluation. The Ridge evaluation has been corrected so the test set uses the training-fitted scaler, and its old scores have been removed. Rerun the revised notebook to produce updated Ridge metrics. The other values were retained from the original notebook, not newly computed.
+Random Forest gave better results than the linear baseline in my original run. I had originally scaled the test data separately for Ridge. This is now corrected so the scaler fits only on the training set. The old Ridge scores have been removed until that section is rerun.
 
-## Reproduce the project
+The original Random Forest and Linear Regression results are shown above. A time-based split would be useful for a future experiment, since article popularity changes over time.
 
-1. Install dependencies: `pip install -r requirements.txt`.
-2. Download the CSV from the [UCI Online News Popularity dataset](https://doi.org/10.24432/C5NS3V) and put `OnlineNewsPopularity.csv` alongside the notebook.
-3. Open `online_news_popularity.ipynb` in Jupyter or Google Colab and run cells from top to bottom.
+## How to run
 
-The dataset is not bundled. Results can vary by library version. Random splitting is useful for an initial comparison; a time-based split would be a helpful next step for a realistic forecasting evaluation. Some metadata features may also depend on when they were calculated, so their suitability for prospective prediction should be checked.
+1. Download [Online News Popularity](https://doi.org/10.24432/C5NS3V) from UCI and place `OnlineNewsPopularity.csv` in the notebook folder.
+2. Install the libraries with `pip install -r requirements.txt`.
+3. Open [online_news_popularity.ipynb](online_news_popularity.ipynb) in Jupyter or Colab and run the cells.
 
-**Dataset attribution:** Fernandes, K., Vinagre, P., Cortez, P., & Sernadela, P. (2015). *Online News Popularity* [Dataset]. UCI Machine Learning Repository. [DOI: 10.24432/C5NS3V](https://doi.org/10.24432/C5NS3V). CC BY 4.0.
+**Libraries:** Python, Pandas, NumPy, Scikit-learn and Matplotlib.
 
-## Tools
-
-Python, Pandas, NumPy, Scikit-learn, Matplotlib, Jupyter/Google Colab.
+**Dataset:** Fernandes, K., Vinagre, P., Cortez, P., & Sernadela, P. (2015). Online News Popularity [Dataset]. UCI Machine Learning Repository. [DOI: 10.24432/C5NS3V](https://doi.org/10.24432/C5NS3V). CC BY 4.0.
